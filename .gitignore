@@ -1,0 +1,35 @@
+# macOS
+.DS_Store
+._*
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Local user state — NEVER commit credentials
+credentials.env
+*.env
+*.pem
+*.key
+
+# Pipeline working files / intermediates — keep them out of the repo.
+# (examples/*.mp4 are the curated showcase clips and are committed by name.)
+shot*.jpeg
+shot*.png
+shot*.mp4
+clip*.mp4
+vchk*.jpg
+chk*.jpg
+s8_*.jpg
+plan*.tsv
+tasks*.tsv
+scan.txt
+nf.txt
+env.txt
+t.txt
+r.txt
+tr.txt
+*.mp3
+excerpt*.mp3
+MV_*.mp4
