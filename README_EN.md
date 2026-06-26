@@ -103,6 +103,7 @@ Three original scenes made with this skill (click to play on GitHub):
 | 3024 — you dive into the sunken **Atlantis** | Debussy, *La Cathédrale engloutie* | [▶ example-1-atlantis.mp4](examples/example-1-atlantis.mp4) |
 | 1928 — waking on the **Trans-Siberian** night train, endless snow & aurora | Rachmaninoff, *Vocalise* | [▶ example-2-siberia-night-train.mp4](examples/example-2-siberia-night-train.mp4) |
 | 832 — through a sandstorm into the deserted **moon-city** | Satie, *Gnossienne No.1* | [▶ example-3-moon-city.mp4](examples/example-3-moon-city.mp4) |
+| 2371 — the last **lighthouse keeper** watching a sunken city wake at low tide | Debussy, *Clair de Lune* | [▶ example-4-lighthouse.mp4](examples/example-4-lighthouse.mp4) |
 
 > All music is public-domain (archive.org). Example clips are style demos only.
 

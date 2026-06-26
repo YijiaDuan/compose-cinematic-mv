@@ -115,6 +115,7 @@ Claude 会匹配到这个 skill,然后**音乐先行**地跑完整条流水线�
 | 公元3024,你潜入沉没千年的**亚特兰蒂斯** | Debussy《沉没的教堂》 | [▶ example-1-atlantis.mp4](examples/example-1-atlantis.mp4) |
 | 1928,你在横贯**西伯利亚**的夜车上醒来,窗外是无尽雪原与极光 | Rachmaninoff《练声曲》 | [▶ example-2-siberia-night-train.mp4](examples/example-2-siberia-night-train.mp4) |
 | 832,你穿过沙暴走进无人的**月之城** | Satie《Gnossienne No.1》 | [▶ example-3-moon-city.mp4](examples/example-3-moon-city.mp4) |
+| 2371,你是最后的**守灯人**,在被潮水淹没的灯塔顶看一座城在退潮里苏醒 | Debussy《月光》 | [▶ example-4-lighthouse.mp4](examples/example-4-lighthouse.mp4) |
 
 > 配乐均为公有领域录音(archive.org)。示例视频仅作风格演示。
 
