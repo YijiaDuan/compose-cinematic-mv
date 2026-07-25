@@ -12,13 +12,13 @@ Turn a **text intention** (a mood / imagery / scene idea) plus **music** into a 
 ## Preconditions
 
 - macOS with `ffmpeg`/`ffprobe`, `curl`, `openssl`, `bc`.
-- Credentials in `~/.config/rainshae-mv/credentials.env` (chmod 600): `ARK_API_KEY` (Volcengine Ark / Seedream), `KLING_AK`, `KLING_SK` (Kling open platform). Source it: `set -a; . ~/.config/rainshae-mv/credentials.env; set +a`.
+- Credentials as environment variables: `ARK_API_KEY` (Volcengine Ark / Seedream), `KLING_AK`, `KLING_SK` (Kling open platform). Keep them in a file **outside this repo** — e.g. `~/.config/secrets.env`, `chmod 600` — and source it before running: `set -a; . ~/.config/secrets.env; set +a`. **Never paste keys into the chat.**
 - A working internet path to `ark.cn-beijing.volces.com` and `api-beijing.klingai.com` — **see Network gotchas below; a local proxy will break these unless bypassed.**
 
 ## The workflow (music-first)
 
 ### 1. Design an original scene from the intention
-From the user's intention, invent a NEW scene in the Rainshae idiom (title formula `{年份}，你{第二人称处境}`, lone figure / vast nature / strong mood / 3:4). **Do not reproduce the reference creator's specific scenes** (no "英国白崖", "长安", etc.). Read `reference/style-patterns.md` and skim `~/Documents/xhs-rainshae/Rainshae_视频提示词反推.md` for the pattern, then create fresh.
+From the user's intention, invent a NEW scene in the Rainshae idiom (title formula `{年份}，你{第二人称处境}`, lone figure / vast nature / strong mood / 3:4). **Do not reproduce the reference creator's specific scenes** (no "英国白崖", "长安", etc.). Read `reference/style-patterns.md` for the pattern, then create fresh.
 
 ### 2. Find matching music FIRST, then analyze its beats
 Pick a background track that fits the scene's mood **before** planning shots. Reference the example videos for what fits: slow (~60–80 BPM), solo piano / ambient / strings, melancholic-serene ("深夜疗愈"), with phrase rise-and-fall (not a static drone).
@@ -37,7 +37,7 @@ Pick a background track that fits the scene's mood **before** planning shots. Re
 ### 4. Generate first-frames — Seedream, in parallel
 For each shot write a model-ready English image prompt (subject, setting, era, framing, light, palette, mood, lens, film grain) ending in the right aspect. Generate concurrently (Seedream allows it):
 ```bash
-set -a; . ~/.config/rainshae-mv/credentials.env; set +a
+set -a; . ~/.config/secrets.env; set +a
 scripts/gen_image.sh "<prompt s1>" shot1.jpeg &
 scripts/gen_image.sh "<prompt s2>" shot2.jpeg &
 ... ; wait
@@ -59,7 +59,24 @@ Build `plan.tsv` (one line per shot, in order): `clip<TAB>inpoint<TAB>duration`,
 ```bash
 scripts/assemble.sh plan.tsv excerpt.mp3 out.mp4
 ```
-Verify: probe duration, extract a couple frames at cut boundaries (Read) to confirm each cut changes the image. Deliver the mp4 (or give its path if file-delivery is unavailable).
+Verify: probe duration, extract a couple frames at cut boundaries (Read) to confirm each cut changes the image.
+
+### 7. QA the film — mandatory, before showing the user
+
+You do the QA, not the user. Run every item below before showing a cut — all three failure classes have really happened:
+
+- **物理/逻辑 bug**：对每个 clip 抽 2–3 帧（开头/中间/结尾）用 Read 看。重点抓"运动载具窗外景色静止"这类矛盾（火车在开、窗外雪原不动 = 重做该 shot）、人脸/手部崩坏、水面倒影错误。
+- **风格一致性**：把所有 shot 的首帧并排看一遍，气质突兀的（如整组荒漠废墟里突然插两张壁画特写）换掉重生成，保持同一意象世界。
+- **配乐**：交付前完整听一遍 excerpt。有底噪/嘶声（RMS 检查漏网的）就换曲子，不要指望降噪。
+- **剪辑**：完整看一遍成片（或按节拍点抽帧），确认每个 cut 都换了画面、节奏踩在强拍上。
+
+发现问题：只重做有问题的 shot（Kling 按条计费），别整片重跑。修完再交付，不要交付已知有 bug 的片子。
+
+### 8. Deliver
+
+Hand over `out.mp4` together with the shot list and the track you used (title + source + license), so the user knows what they can publish.
+
+**Local overlay:** if a file named `SKILL.local.md` exists next to this one, read it — that is where an individual user keeps their own private delivery conventions (where finished films get uploaded, which site to update, which host to deploy to). It is git-ignored and never part of this repo. Absent that file, just deliver the video.
 
 ## Things that will bite you (all learned the hard way)
 

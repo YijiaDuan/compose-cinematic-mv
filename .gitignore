@@ -7,11 +7,20 @@
 .vscode/
 *.swp
 
+# Local private overlay — personal infrastructure, hosts, paths. NEVER commit.
+SKILL.local.md
+*.local.md
+
 # Local user state — NEVER commit credentials
 credentials.env
 *.env
+.envrc
+secrets*
+*credentials*
 *.pem
 *.key
+id_rsa*
+id_ed25519*
 
 # Pipeline working files / intermediates — keep them out of the repo.
 # (examples/*.mp4 are the curated showcase clips and are committed by name.)
